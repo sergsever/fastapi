@@ -13,6 +13,7 @@ interview_router = APIRouter(
 
 @interview_router.post("/add/")
 def create_interview(interview: InterviewDTO):
+    print('interview data: ', interview);
     with Session(engine) as session :
         try:
             dbinterview = Interview(id=None, name = interview.name, date=interview.date,

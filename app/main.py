@@ -20,10 +20,13 @@ app.add_middleware(
 
 @app.get("/")
 def root():
-    return {"app": "homeAPI"}
+ return {"app": "homeAPI"}
 app.include_router(skills_router)
 app.include_router(interview_router)
 
 if (__name__ == "__main__"):
     create_all()
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    try:
+     uvicorn.run(app, host="0.0.0.0", port=8000)
+    except Exception as ex:
+     print("main ex: ", ex)
